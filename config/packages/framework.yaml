@@ -3,7 +3,11 @@ framework:
     secret: '%env(APP_SECRET)%'
 
     # Note that the session will be started ONLY if you read or write from it.
-    session: true
+    # The sessions are in the database (PdoSessionHandler, table "sessions" made by a migration):
+    # every replica of the application sees them, and the file system of the container stays
+    # read-only. In dev too, so that the schema is the same and the migrations diff stays empty.
+    session:
+        handler_id: '%env(DATABASE_URL)%'
 
     #esi: true
     #fragments: true
