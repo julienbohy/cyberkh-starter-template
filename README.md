@@ -406,6 +406,17 @@ The migrations run apart, before the application:
 `php bin/console doctrine:migrations:migrate --no-interaction`, with the entrypoint
 `docker-php-entrypoint`.
 
+The environment is the one of `compose.prod.yaml` (`x-app-prod-environment` and the `MERCURE_*`
+of the `php` service), with the URLs in `https://` and the secrets in a Secret: `APP_SECRET`,
+`DATABASE_URL`, `LOCK_DSN`, `MAILER_DSN`, `MAILER_FROM`, `DEFAULT_URI`, `MERCURE_PUBLIC_URL`,
+`MERCURE_JWT_SECRET`, `MERCURE_PUBLISHER_JWT_KEY`, `MERCURE_SUBSCRIBER_JWT_KEY` (the same
+secret), `MERCURE_PUBLISHER_JWT_ALG` and `MERCURE_SUBSCRIBER_JWT_ALG` (`HS256`),
+`MERCURE_TRUSTED_ISSUERS` (the `DEFAULT_URI`), and `STORAGE_ADAPTER` with the `S3_*`. Behind the
+ingress, Symfony must trust its `X-Forwarded-*` headers, or it sees `http` and refuses the forms
+submitted from `https`: `SYMFONY_TRUSTED_PROXIES` (the addresses of the ingress, e.g.
+`PRIVATE_SUBNETS`) and `SYMFONY_TRUSTED_HEADERS=x-forwarded-for,x-forwarded-proto`. The image does
+not trust them by default: Caddy, in direct HTTPS, receives every client from the Docker network.
+
 ## After creating a project from the template
 
 - Rename the project in this README (and in `composer.json` with **Use this template**: Flex removes the name)
