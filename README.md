@@ -341,6 +341,14 @@ A project deployed before the Mercure hub has no `MERCURE_JWT_SECRET`, and `comp
 refuses to start without it: run `castor prod:init` once before this update. It keeps the other
 secrets.
 
+A project deployed before the image ran as the user `app` (uid 10001) has volumes owned by root,
+where Caddy and the uploads can no longer write. Give them to the user once, before `prod:start`
+(`prod-compose` is the alias of [Operations](#operations)):
+
+```shell
+prod-compose run --rm --no-deps --user root --entrypoint chown php -R 10001:10001 /data /config /app/var/storage
+```
+
 ### Operations
 
 The commands of Docker Compose take the files and the project of the production. For example:
@@ -371,6 +379,32 @@ prod-compose exec database pg_dump -U app app > backup.sql   # a backup of the d
 
 The token of the tunnel gives access to it: never commit it. If it leaks, rotate it in the
 dashboard, then run `castor prod:init` and `castor prod:start` again.
+
+### Kubernetes
+
+The `Image` workflow (`.github/workflows/image.yml`) builds the prod image for amd64 and arm64.
+It publishes it to `ghcr.io/julienbohy/cyberkh-starter-template` on each push on `main` and each
+version tag (`v1.2.3`), under the tags `sha-<commit>` and `<version>`: never `latest`. A pull
+request that changes the image builds it, without publishing it.
+
+The image runs as the user `app`, **uid and gid 10001**, without any capability, and serves plain
+HTTP on **port 8080** (`SERVER_NAME=:8080`): TLS ends before it, at the ingress. It suits the
+`restricted` Pod Security Standard and `readOnlyRootFilesystem: true`, with an `emptyDir` on each
+directory it writes:
+
+| Directory  | What it holds                                                                    |
+|------------|----------------------------------------------------------------------------------|
+| `/app/var` | The runtime cache, the `cache.app` pools, the files of `STORAGE_ADAPTER=local`   |
+| `/data`    | The data of Caddy (`XDG_DATA_HOME`), with the database of the Mercure hub        |
+| `/config`  | The configuration of Caddy (`XDG_CONFIG_HOME`)                                   |
+| `/tmp`     | The uploads and the temporary files of PHP                                       |
+
+The compiled container is in `/app/build` (`APP_BUILD_DIR`), in the image: an empty `/app/var`
+keeps it. The sessions are in the database (the `sessions` table), so every replica sees them.
+The probes call `GET /healthz`, which answers `ok` without reading the database or the session.
+The migrations run apart, before the application:
+`php bin/console doctrine:migrations:migrate --no-interaction`, with the entrypoint
+`docker-php-entrypoint`.
 
 ## After creating a project from the template
 
