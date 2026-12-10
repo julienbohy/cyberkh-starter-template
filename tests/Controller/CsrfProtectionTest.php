@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Tests\Controller;
 
-use App\Factory\UserFactory;
 use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
@@ -30,7 +29,7 @@ final class CsrfProtectionTest extends AbstractControllerTestCase
     public function testTheCsrfFieldCarriesItsController(string $url, string $form, bool $signedIn): void
     {
         if ($signedIn) {
-            $this->client->loginUser(UserFactory::new()->superAdmin()->create());
+            $this->logInAsSuperAdmin();
         }
 
         $this->client->request('GET', $url);

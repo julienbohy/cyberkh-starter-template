@@ -53,4 +53,6 @@ security:
 
     # Note: Only the *first* matching rule is applied
     access_control:
-        - { path: ^/admin, roles: ROLE_SUPER_ADMIN }
+        # The user admin needs a login of less than two hours (recent_authentication_lifetime), not a
+        # remember-me cookie: the login form asks for the password again.
+        - { path: ^/admin, allow_if: "is_granted('ROLE_SUPER_ADMIN') and is_granted('IS_AUTHENTICATED_RECENTLY')" }

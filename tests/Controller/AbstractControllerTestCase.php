@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Tests\Controller;
 
+use App\Entity\User;
+use App\Factory\UserFactory;
 use App\Tests\RealTime\HubSpy;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
@@ -45,6 +47,18 @@ abstract class AbstractControllerTestCase extends WebTestCase
             '_username' => $email,
             '_password' => $password,
         ]);
+    }
+
+    /**
+     * Logs a super admin in through the login form: /admin requires a recent interactive login,
+     * which loginUser() does not record.
+     */
+    protected function logInAsSuperAdmin(): User
+    {
+        $superAdmin = UserFactory::new()->superAdmin()->create();
+        $this->logIn($superAdmin->getEmail(), UserFactory::DEFAULT_PASSWORD);
+
+        return $superAdmin;
     }
 
     /**

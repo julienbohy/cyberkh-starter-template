@@ -25,6 +25,7 @@ final class UserControllerTest extends AbstractControllerTestCase
         self::assertResponseStatusCodeSame(403);
         self::assertSelectorNotExists('a[href="/admin/users"]');
 
+        $this->client->getCookieJar()->clear();
         $this->logInAsSuperAdmin();
         $this->client->request('GET', '/');
         self::assertSelectorExists('a[href="/admin/users"]');
@@ -174,6 +175,31 @@ final class UserControllerTest extends AbstractControllerTestCase
         self::assertSelectorExists('a[href="/admin/users"]');
     }
 
+    public function testARememberedSuperAdminLogsInAgainForTheUsers(): void
+    {
+        $superAdmin = UserFactory::new()->superAdmin()->create();
+        $this->client->request('GET', '/login');
+        $form = $this->client->getCrawler()->selectButton($this->trans('login.submit'))->form([
+            '_username' => $superAdmin->getEmail(),
+            '_password' => UserFactory::DEFAULT_PASSWORD,
+        ]);
+        $rememberMe = $form['_remember_me'];
+        self::assertInstanceOf(\Symfony\Component\DomCrawler\Field\ChoiceFormField::class, $rememberMe);
+        $rememberMe->tick();
+        $this->client->submit($form);
+
+        // Only the remember-me cookie stays, as when the browser has been closed.
+        $cookie = $this->client->getCookieJar()->get('REMEMBERME');
+        self::assertNotNull($cookie);
+        $this->client->getCookieJar()->clear();
+        $this->client->getCookieJar()->set($cookie);
+
+        $this->client->request('GET', '/');
+        self::assertResponseIsSuccessful();
+        $this->client->request('GET', '/admin/users');
+        self::assertResponseRedirects('http://localhost/login');
+    }
+
     public function testALinkCannotSwitchTheUser(): void
     {
         UserFactory::createOne([
@@ -185,14 +211,6 @@ final class UserControllerTest extends AbstractControllerTestCase
 
         self::assertResponseIsSuccessful();
         self::assertSelectorExists('a[href="/admin/users"]');
-    }
-
-    private function logInAsSuperAdmin(): User
-    {
-        $superAdmin = UserFactory::new()->superAdmin()->create();
-        $this->client->loginUser($superAdmin);
-
-        return $superAdmin;
     }
 
     private function user(string $email): User
