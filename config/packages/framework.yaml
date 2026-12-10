@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema.json
 # see https://symfony.com/doc/current/reference/configuration/framework.html
 framework:
     secret: '%env(APP_SECRET)%'
@@ -8,6 +9,7 @@ framework:
     # read-only. In dev too, so that the schema is the same and the migrations diff stays empty.
     session:
         handler_id: '%env(DATABASE_URL)%'
+        isolate_attributes: true
 
     #esi: true
     #fragments: true
@@ -15,5 +17,3 @@ framework:
 when@test:
     framework:
         test: true
-        session:
-            storage_factory_id: session.storage.factory.mock_file
