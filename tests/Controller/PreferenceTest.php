@@ -110,8 +110,7 @@ final class PreferenceTest extends AbstractControllerTestCase
             '_token' => 'forged',
         ]);
 
-        // What the application does with an invalid token: it sends the visitor to the login page.
-        self::assertResponseRedirects('http://localhost/login');
+        self::assertResponseStatusCodeSame(403);
         self::assertResponseNotHasCookie('language');
     }
 

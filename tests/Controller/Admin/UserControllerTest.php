@@ -135,8 +135,7 @@ final class UserControllerTest extends AbstractControllerTestCase
             '_token' => 'forged',
         ]);
 
-        // An invalid CSRF token is an authentication error: Symfony sends to the login page.
-        self::assertResponseRedirects('/login');
+        self::assertResponseStatusCodeSame(403);
         self::assertNotNull(UserFactory::repository()->find($user->getId()));
     }
 
