@@ -9,7 +9,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 Cyberkh starter template: users, auth, profile, user admin, application shell and file storage,
 for the projects created from it. It holds no business domain.
 
-Stack: PHP 8.5, Symfony 8.1, Doctrine ORM 3 on PostgreSQL 18, served by FrankenPHP in Docker.
+Stack: PHP 8.5, Symfony 8.2, Doctrine ORM 3 on PostgreSQL 18, served by FrankenPHP in Docker.
 Twig + AssetMapper + Stimulus + Turbo + Twig/Live Components, Tailwind with the shadcn kit of
 the UX Toolkit. No Node, no API Platform.
 
@@ -30,7 +30,10 @@ worker keeps old code: `docker compose restart messenger` after changing a messa
 - **Security**: role hierarchy `ROLE_SUPER_ADMIN > ROLE_ADMIN > ROLE_USER`, defined in
   `config/packages/security.yaml` and mirrored by the `App\Security\Role` enum (use the enum,
   e.g. `#[IsGranted(attribute: Role::SuperAdmin->value)]`). `ROLE_ADMIN` is reserved for business
-  administration; only super admins manage users (`/admin/users`). `App\Security\UserChecker`
+  administration; only super admins manage users (`/admin/users`), after a login of less than two
+  hours (`IS_AUTHENTICATED_RECENTLY`): a remember-me cookie is not enough. The logout and the
+  "log in as" (`switch_user`) are POST forms with a CSRF token (`logout_form()`,
+  `impersonation_form()`, rendered with `security/_post_fields.html.twig`). `App\Security\UserChecker`
   blocks unverified/disabled users. Registration can be switched off with
   `APP_REGISTRATION_ENABLED=0`.
 - **Pages & layout**: signed-in pages extend `layout/app.html.twig` (the `AppShell` component:
@@ -65,14 +68,14 @@ worker keeps old code: `docker compose restart messenger` after changing a messa
 
 PHPUnit 13 + Foundry + DAMA Doctrine Test Bundle. Controller tests extend
 `tests/Controller/AbstractControllerTestCase.php` (Foundry `Factories` + `ResetDatabase`,
-helpers `logIn()`, `trans()`, `sentEmail()`, `linkOf()`). Build data with factories in
-`src/Factory/` (e.g. `UserFactory::new()->superAdmin()->create()`; password is
+helpers `logIn()`, `logInAsSuperAdmin()` (through the login form, as `/admin` needs a recent
+login that `loginUser()` does not record), `logOut()`, `trans()`, `sentEmail()`, `linkOf()`).
+Build data with factories in `src/Factory/` (e.g. `UserFactory::new()->superAdmin()->create()`; password is
 `UserFactory::DEFAULT_PASSWORD`).
 
 ## Code style
 
-Code style is enforced by ECS (`ecs.php`, PER-CS + common + cleanCode sets), not php-cs-fixer as
-`AGENTS.md` says, and PHPStan at level max with strict, Symfony, Doctrine and symplify rules;
-`castor qa:lint` must pass. Files use `declare(strict_types=1);`, classes are `final` by default,
+Code style is enforced by ECS (`ecs.php`, PER-CS + common + cleanCode sets) and PHPStan at level
+max with strict, Symfony, Doctrine and symplify rules; `castor qa:lint` must pass. Files use `declare(strict_types=1);`, classes are `final` by default,
 and docblocks explain *why* in short sentences. PRs follow `.github/pull_request_template.md`
 (lint + tests pass, migrations reversible).
