@@ -5,32 +5,26 @@ flysystem:
     storages:
         # The photos of the users, as they were uploaded (VichUploader).
         avatars.storage.local:
-            adapter: 'local'
-            options:
+            local:
                 directory: '%kernel.project_dir%/var/storage/%kernel.environment%/avatars'
         avatars.storage.s3:
-            adapter: 'aws'
-            options:
+            aws:
                 client: 'app.s3_client'
                 bucket: '%env(S3_BUCKET)%'
                 prefix: 'avatars'
         avatars.storage:
-            adapter: 'lazy'
-            options:
+            lazy:
                 source: 'avatars.storage.%env(STORAGE_ADAPTER)%'
 
         # Their thumbnails (LiipImagine), made on the first request.
         avatars_cache.storage.local:
-            adapter: 'local'
-            options:
+            local:
                 directory: '%kernel.project_dir%/var/storage/%kernel.environment%/avatars-cache'
         avatars_cache.storage.s3:
-            adapter: 'aws'
-            options:
+            aws:
                 client: 'app.s3_client'
                 bucket: '%env(S3_BUCKET)%'
                 prefix: 'avatars-cache'
         avatars_cache.storage:
-            adapter: 'lazy'
-            options:
+            lazy:
                 source: 'avatars_cache.storage.%env(STORAGE_ADAPTER)%'
