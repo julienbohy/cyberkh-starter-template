@@ -108,7 +108,7 @@ final class ProfileControllerTest extends AbstractControllerTestCase
     {
         $user = $this->logInAsUser();
         $this->uploadAvatar($this->image(200, 200, 'png'));
-        $this->client->request('GET', '/logout');
+        $this->logOut();
         $this->client->getCookieJar()->clear();
 
         $this->client->request('GET', '/users/' . $user->getId() . '/avatar/small');
@@ -129,7 +129,7 @@ final class ProfileControllerTest extends AbstractControllerTestCase
         $this->client->followRedirect();
         self::assertResponseIsSuccessful();
 
-        $this->client->request('GET', '/logout');
+        $this->logOut();
         $this->client->getCookieJar()->clear();
         $this->logIn($user->getEmail(), self::NEW_PASSWORD);
         self::assertResponseRedirects('/');

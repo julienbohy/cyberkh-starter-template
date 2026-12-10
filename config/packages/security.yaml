@@ -43,10 +43,13 @@ security:
             logout:
                 path: app_logout
                 target: app_login
-                # With a CSRF token, which logout_path() adds: no link from elsewhere can log a user out.
+                # A POST form with a CSRF token (logout_form()): no page elsewhere can log a user out.
                 enable_csrf: true
-            # "Log in as" a user, for the super admins: /?_switch_user=email, /?_switch_user=_exit.
-            switch_user: true
+            # "Log in as" a user, for the super admins, with the POST forms of impersonation_form()
+            # and impersonation_exit_form().
+            switch_user:
+                path: app_switch_user
+                enable_csrf: true
 
     # Note: Only the *first* matching rule is applied
     access_control:

@@ -24,7 +24,7 @@ final class SecurityControllerTest extends AbstractControllerTestCase
             '%email%' => 'jane@example.com',
         ]));
 
-        $this->client->clickLink($this->trans('nav.logout'));
+        $this->client->submitForm($this->trans('nav.logout'));
 
         self::assertResponseRedirects('/login');
         $this->client->request('GET', '/');
@@ -115,5 +115,16 @@ final class SecurityControllerTest extends AbstractControllerTestCase
 
         $this->client->request('GET', '/');
         self::assertResponseRedirects('/login');
+    }
+
+    public function testALinkCannotLogAUserOut(): void
+    {
+        $this->client->loginUser(UserFactory::createOne());
+
+        $this->client->request('GET', '/logout');
+
+        self::assertResponseStatusCodeSame(405);
+        $this->client->request('GET', '/');
+        self::assertResponseIsSuccessful();
     }
 }

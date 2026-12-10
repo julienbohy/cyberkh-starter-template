@@ -67,7 +67,7 @@ final class UserControllerTest extends AbstractControllerTestCase
         $email = $this->sentEmail();
         self::assertEmailAddressContains($email, 'to', 'jane@example.com');
 
-        $this->client->request('GET', '/logout');
+        $this->logOut();
         $this->client->getCookieJar()->clear();
         $this->client->request('GET', $this->linkOf($email, '/reset-password/reset/'));
         $this->client->followRedirect();
@@ -107,7 +107,7 @@ final class UserControllerTest extends AbstractControllerTestCase
 
         self::assertNotNull($crawler->filter('#user_enabled')->attr('disabled'));
         self::assertCount(0, $crawler->filter('form[action$="/delete"]'));
-        self::assertCount(0, $crawler->selectLink($this->trans('admin.user.edit.impersonate')));
+        self::assertCount(0, $crawler->selectButton($this->trans('admin.user.edit.impersonate')));
     }
 
     public function testASuperAdminDeletesAUser(): void
@@ -161,7 +161,7 @@ final class UserControllerTest extends AbstractControllerTestCase
         $this->logInAsSuperAdmin();
 
         $this->client->request('GET', '/admin/users/' . $user->getId());
-        $this->client->clickLink($this->trans('admin.user.edit.impersonate'));
+        $this->client->submitForm($this->trans('admin.user.edit.impersonate'));
         $this->client->followRedirect();
 
         self::assertSelectorTextContains('main', $this->trans('nav.impersonating', [
@@ -169,8 +169,21 @@ final class UserControllerTest extends AbstractControllerTestCase
         ]));
         self::assertSelectorNotExists('a[href="/admin/users"]');
 
-        $this->client->clickLink($this->trans('nav.exit_impersonation'));
+        $this->client->submitForm($this->trans('nav.exit_impersonation'));
         $this->client->followRedirect();
+        self::assertSelectorExists('a[href="/admin/users"]');
+    }
+
+    public function testALinkCannotSwitchTheUser(): void
+    {
+        UserFactory::createOne([
+            'email' => 'jane@example.com',
+        ]);
+        $this->logInAsSuperAdmin();
+
+        $this->client->request('GET', '/?_switch_user=jane@example.com');
+
+        self::assertResponseIsSuccessful();
         self::assertSelectorExists('a[href="/admin/users"]');
     }
 

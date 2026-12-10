@@ -24,9 +24,22 @@ final class SecurityController extends AbstractController
         ]);
     }
 
-    #[Route(path: '/logout', name: 'app_logout')]
+    /**
+     * POST only: a link or an image elsewhere cannot log a user out.
+     */
+    #[Route(path: '/logout', name: 'app_logout', methods: ['POST'])]
     public function logout(): void
     {
         throw new \LogicException('This method can be blank - it will be intercepted by the logout key on your firewall.');
+    }
+
+    /**
+     * The firewall switches the user here (switch_user.path), with a CSRF token. POST only, so that a
+     * link cannot switch the user of a super admin.
+     */
+    #[Route(path: '/switch-user', name: 'app_switch_user', methods: ['POST'])]
+    public function switchUser(): void
+    {
+        throw new \LogicException('Intercepted by the switch_user listener of the firewall.');
     }
 }
