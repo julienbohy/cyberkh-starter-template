@@ -127,4 +127,20 @@ final class SecurityControllerTest extends AbstractControllerTestCase
         $this->client->request('GET', '/');
         self::assertResponseIsSuccessful();
     }
+
+    public function testLoggingOutClearsTheMercureCookie(): void
+    {
+        $this->logInAsSuperAdmin();
+        $this->client->request('GET', '/admin/users');
+        self::assertNotSame([], $this->mercureGrantedTopics());
+
+        $this->logOut();
+
+        // Without it, the browser could still subscribe to the private topics of the user who left.
+        $cleared = array_filter(
+            $this->client->getResponse()->headers->getCookies(),
+            static fn(\Symfony\Component\HttpFoundation\Cookie $cookie): bool => $cookie->getName() === '__Secure-mercure_access_token' && $cookie->isCleared(),
+        );
+        self::assertCount(1, $cleared);
+    }
 }
