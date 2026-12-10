@@ -20,7 +20,7 @@ final class LiveUsersTest extends AbstractControllerTestCase
 
     public function testTheListSubscribesToItsTopic(): void
     {
-        $this->client->loginUser(UserFactory::new()->superAdmin()->create());
+        $this->logInAsSuperAdmin();
 
         $this->client->request('GET', '/admin/users');
 
@@ -30,7 +30,7 @@ final class LiveUsersTest extends AbstractControllerTestCase
 
     public function testAPageWithoutTopicHasNoStream(): void
     {
-        $this->client->loginUser(UserFactory::new()->superAdmin()->create());
+        $this->logInAsSuperAdmin();
 
         $this->client->request('GET', '/profile');
 
@@ -39,7 +39,7 @@ final class LiveUsersTest extends AbstractControllerTestCase
 
     public function testInvitingAUserRefreshesTheList(): void
     {
-        $this->client->loginUser(UserFactory::new()->superAdmin()->create());
+        $this->logInAsSuperAdmin();
         $this->client->request('GET', '/admin/users/new');
 
         $this->client->submitForm($this->trans('admin.user.new.submit'), [
@@ -53,7 +53,7 @@ final class LiveUsersTest extends AbstractControllerTestCase
     public function testEditingAUserRefreshesTheList(): void
     {
         $user = UserFactory::createOne();
-        $this->client->loginUser(UserFactory::new()->superAdmin()->create());
+        $this->logInAsSuperAdmin();
         $this->client->request('GET', '/admin/users/' . $user->getId());
 
         $this->client->submitForm($this->trans('admin.user.edit.submit'), [
@@ -67,7 +67,7 @@ final class LiveUsersTest extends AbstractControllerTestCase
     public function testDeletingAUserRefreshesTheList(): void
     {
         $user = UserFactory::createOne();
-        $this->client->loginUser(UserFactory::new()->superAdmin()->create());
+        $this->logInAsSuperAdmin();
         $this->client->request('GET', '/admin/users/' . $user->getId());
 
         $this->client->submitForm($this->trans('admin.user.delete.confirm'));
@@ -81,7 +81,7 @@ final class LiveUsersTest extends AbstractControllerTestCase
         $user = UserFactory::createOne([
             'email' => 'jane@example.com',
         ]);
-        $this->client->loginUser(UserFactory::new()->superAdmin()->create());
+        $this->logInAsSuperAdmin();
         $this->client->request('GET', '/admin/users/' . $user->getId());
         HubSpy::failNextPublish();
 
@@ -95,8 +95,7 @@ final class LiveUsersTest extends AbstractControllerTestCase
 
     public function testADemotedSuperAdminGetsNothingOnRefresh(): void
     {
-        $superAdmin = UserFactory::new()->superAdmin()->create();
-        $this->client->loginUser($superAdmin);
+        $superAdmin = $this->logInAsSuperAdmin();
         $this->client->request('GET', '/admin/users');
         self::assertResponseIsSuccessful();
 
@@ -114,7 +113,7 @@ final class LiveUsersTest extends AbstractControllerTestCase
 
     public function testTheSearchSurvivesARefresh(): void
     {
-        $this->client->loginUser(UserFactory::new()->superAdmin()->create());
+        $this->logInAsSuperAdmin();
 
         $this->client->request('GET', '/admin/users', [
             'q' => 'jane',
