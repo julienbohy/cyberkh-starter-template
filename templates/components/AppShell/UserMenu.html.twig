@@ -1,4 +1,4 @@
-{#- The signed-in user and the logout link: logout_path() carries the CSRF token of the logout. -#}
+{#- The signed-in user and the logout: POST forms with a CSRF token, from logout_form() and impersonation_exit_form(). -#}
 <twig:DropdownMenu id="user-menu" align="end">
     <twig:DropdownMenu:Trigger>
         <twig:Button variant="ghost" size="sm" {{ ...dropdown_menu_trigger_attrs }}>
@@ -15,17 +15,25 @@
             {{ 'nav.profile'|trans }}
         </twig:DropdownMenu:Item>
         {% if is_granted('IS_IMPERSONATOR') %}
-            <twig:DropdownMenu:Item as="a" href="{{ impersonation_exit_path(path('admin_user_index')) }}">
-                <twig:ux:icon name="lucide:undo-2" aria-hidden="true" />
-                {{ 'nav.exit_impersonation'|trans }}
-            </twig:DropdownMenu:Item>
+            {% set exit_form = impersonation_exit_form(path('admin_user_index')) %}
+            <form method="post" action="{{ exit_form.action }}">
+                {{ include('security/_post_fields.html.twig', {form: exit_form}) }}
+                <twig:DropdownMenu:Item type="submit">
+                    <twig:ux:icon name="lucide:undo-2" aria-hidden="true" />
+                    {{ 'nav.exit_impersonation'|trans }}
+                </twig:DropdownMenu:Item>
+            </form>
         {% endif %}
         <twig:DropdownMenu:Separator />
         {{ include('layout/_preference_items.html.twig') }}
         <twig:DropdownMenu:Separator />
-        <twig:DropdownMenu:Item as="a" href="{{ logout_path() }}">
-            <twig:ux:icon name="lucide:log-out" aria-hidden="true" />
-            {{ 'nav.logout'|trans }}
-        </twig:DropdownMenu:Item>
+        {% set logout = logout_form() %}
+        <form method="post" action="{{ logout.action }}">
+            {{ include('security/_post_fields.html.twig', {form: logout}) }}
+            <twig:DropdownMenu:Item type="submit">
+                <twig:ux:icon name="lucide:log-out" aria-hidden="true" />
+                {{ 'nav.logout'|trans }}
+            </twig:DropdownMenu:Item>
+        </form>
     </twig:DropdownMenu:Content>
 </twig:DropdownMenu>

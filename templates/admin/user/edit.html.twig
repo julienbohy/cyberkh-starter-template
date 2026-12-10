@@ -54,10 +54,14 @@
                         {% if user.enabled and user.verified %}
                             <div class="space-y-2">
                                 <p class="text-sm text-muted-foreground">{{ 'admin.user.edit.impersonate_help'|trans }}</p>
-                                <twig:Button as="a" href="{{ path('app_home', {_switch_user: user.email}) }}" variant="outline">
-                                    <twig:ux:icon name="lucide:venetian-mask" aria-hidden="true" />
-                                    {{ 'admin.user.edit.impersonate'|trans }}
-                                </twig:Button>
+                                {% set impersonation = impersonation_form(user.email, path('app_home')) %}
+                                <form method="post" action="{{ impersonation.action }}">
+                                    {{ include('security/_post_fields.html.twig', {form: impersonation}) }}
+                                    <twig:Button type="submit" variant="outline">
+                                        <twig:ux:icon name="lucide:venetian-mask" aria-hidden="true" />
+                                        {{ 'admin.user.edit.impersonate'|trans }}
+                                    </twig:Button>
+                                </form>
                             </div>
                         {% endif %}
 

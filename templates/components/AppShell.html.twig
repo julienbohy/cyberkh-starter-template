@@ -38,7 +38,11 @@
         {% if is_granted('IS_IMPERSONATOR') %}
             <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 border-b bg-muted px-4 py-2 text-sm">
                 <span>{{ 'nav.impersonating'|trans({'%email%': app.user.userIdentifier}) }}</span>
-                <a href="{{ impersonation_exit_path(path('admin_user_index')) }}" class="font-medium underline underline-offset-4">{{ 'nav.exit_impersonation'|trans }}</a>
+                {% set exit_form = impersonation_exit_form(path('admin_user_index')) %}
+                <form method="post" action="{{ exit_form.action }}">
+                    {{ include('security/_post_fields.html.twig', {form: exit_form}) }}
+                    <button type="submit" class="font-medium underline underline-offset-4">{{ 'nav.exit_impersonation'|trans }}</button>
+                </form>
             </div>
         {% endif %}
         <div class="mx-auto w-full max-w-5xl px-4 py-8">

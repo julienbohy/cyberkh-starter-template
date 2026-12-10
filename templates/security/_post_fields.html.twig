@@ -1,0 +1,5 @@
+{#- The hidden fields of a POST form built by logout_form(), impersonation_form() or impersonation_exit_form().
+    The CSRF field carries the controller that sends the double-submit token of the stateless CSRF protection. -#}
+{% for name, value in form.fields %}
+    <input type="hidden" name="{{ name }}" value="{{ value }}"{% if name == form.csrf_field %} data-controller="csrf-protection"{% endif %}>
+{% endfor %}

@@ -48,6 +48,15 @@ abstract class AbstractControllerTestCase extends WebTestCase
     }
 
     /**
+     * Submits the logout form of the user menu, as the logout only accepts a POST.
+     */
+    protected function logOut(): void
+    {
+        $this->client->request('GET', '/');
+        $this->client->submitForm($this->trans('nav.logout'));
+    }
+
+    /**
      * The only email sent, so far, by the current test.
      */
     protected function sentEmail(): Email
