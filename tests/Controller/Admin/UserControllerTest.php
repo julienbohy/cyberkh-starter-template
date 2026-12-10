@@ -8,9 +8,12 @@ use App\Entity\User;
 use App\Factory\UserFactory;
 use App\Security\Role;
 use App\Tests\Controller\AbstractControllerTestCase;
+use Symfony\Component\Clock\Test\ClockSensitiveTrait;
 
 final class UserControllerTest extends AbstractControllerTestCase
 {
+    use ClockSensitiveTrait;
+
     private const string PASSWORD = 'Un-Mot-De-Passe-Solide-2026';
 
     public function testTheUsersAreForTheSuperAdminsOnly(): void
@@ -197,6 +200,30 @@ final class UserControllerTest extends AbstractControllerTestCase
         $this->client->request('GET', '/');
         self::assertResponseIsSuccessful();
         $this->client->request('GET', '/admin/users');
+        self::assertResponseRedirects('http://localhost/login');
+
+        $this->client->followRedirect();
+        self::assertResponseIsSuccessful();
+        self::assertSelectorTextContains('[data-slot=alert-description]', $this->trans('login.re_authenticate'));
+        $this->client->submitForm($this->trans('login.submit'), [
+            '_username' => $superAdmin->getEmail(),
+            '_password' => UserFactory::DEFAULT_PASSWORD,
+        ]);
+        self::assertResponseRedirects('http://localhost/admin/users');
+        $this->client->followRedirect();
+        self::assertResponseIsSuccessful();
+    }
+
+    public function testASuperAdminLoggedInTwoHoursAgoLogsInAgainForTheUsers(): void
+    {
+        self::mockTime();
+        $this->logInAsSuperAdmin();
+        $this->client->request('GET', '/admin/users');
+        self::assertResponseIsSuccessful();
+
+        self::mockTime('+2 hours +1 second');
+        $this->client->request('GET', '/admin/users');
+
         self::assertResponseRedirects('http://localhost/login');
     }
 

@@ -40,6 +40,7 @@ login:
     remember_me: Se souvenir de moi
     submit: Se connecter
     no_account: Pas encore de compte ?
+    re_authenticate: Cette page demande une connexion récente. Saisissez à nouveau votre mot de passe.
 
 registration:
     title: Créer un compte
