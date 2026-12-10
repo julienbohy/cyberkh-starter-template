@@ -20,21 +20,22 @@
  *     package_specifier?: string, // Remote "package-name/path" specifier, defaults to the import name
  *     type?: 'js'|'css'|'json',
  *     entrypoint?: bool,
+ *     esm?: bool,                 // Whether jsDelivr's ESM build is used, defaults to true
  * }>
  */
 return [
-    'app' => ['path' => './assets/app.js', 'entrypoint' => true],
     '@hotwired/stimulus' => ['version' => '3.2.2'],
+    '@hotwired/turbo' => ['version' => '8.0.23'],
+    '@orchidjs/sifter' => ['version' => '1.2.0'],
+    '@orchidjs/unicode-variants' => ['version' => '1.2.2'],
     '@symfony/stimulus-bundle' => ['path' => './vendor/symfony/stimulus-bundle/assets/dist/loader.js'],
     '@symfony/ux-live-component' => ['path' => './vendor/symfony/ux-live-component/assets/dist/live_controller.js'],
-    '@hotwired/turbo' => ['version' => '8.0.23'],
-    'shadcn/dist/tailwind.css' => ['version' => '4.22.1', 'type' => 'css'],
+    'app' => ['path' => './assets/app.js', 'entrypoint' => true],
+    'shadcn/dist/tailwind.css' => ['version' => '4.24.0', 'type' => 'css'],
+    'tom-select' => ['version' => '2.7.0'],
+    'tom-select/dist/css/tom-select.bootstrap4.css' => ['version' => '2.7.0', 'type' => 'css'],
+    'tom-select/dist/css/tom-select.bootstrap5.css' => ['version' => '2.7.0', 'type' => 'css'],
+    'tom-select/dist/css/tom-select.default.css' => ['version' => '2.7.0', 'type' => 'css'],
+    'tom-select/dist/css/tom-select.default.min.css' => ['version' => '2.7.0', 'type' => 'css'],
     'tw-animate-css/dist/tw-animate.css' => ['version' => '1.4.0', 'type' => 'css'],
-    'tom-select' => ['version' => '2.6.2'],
-    '@orchidjs/sifter' => ['version' => '1.1.0'],
-    '@orchidjs/unicode-variants' => ['version' => '1.2.2'],
-    'tom-select/dist/css/tom-select.default.min.css' => ['version' => '2.6.2', 'type' => 'css'],
-    'tom-select/dist/css/tom-select.default.css' => ['version' => '2.6.2', 'type' => 'css'],
-    'tom-select/dist/css/tom-select.bootstrap4.css' => ['version' => '2.6.2', 'type' => 'css'],
-    'tom-select/dist/css/tom-select.bootstrap5.css' => ['version' => '2.6.2', 'type' => 'css'],
 ];
