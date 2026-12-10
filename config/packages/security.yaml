@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema.json
 security:
     # https://symfony.com/doc/current/security.html#registering-the-user-hashing-passwords
     password_hashers:
@@ -18,7 +19,7 @@ security:
     firewalls:
         dev:
             # Ensure dev tools and static assets are always allowed
-            pattern: ^/(_profiler|_wdt|assets|build)/
+            pattern: ^/(_profiler(/|$)|(_wdt|assets|build)/)
             security: false
         # The probes of Kubernetes (App\Controller\HealthController): no user, no session.
         health:
@@ -29,6 +30,8 @@ security:
             provider: app_user_provider
             # Refuses the users who have not verified their email address yet.
             user_checker: App\Security\UserChecker
+            # Runs the user checker again on each request: an account disabled during a session is logged out.
+            user_checker_on_refresh: true
             form_login:
                 login_path: app_login
                 check_path: app_login
@@ -48,14 +51,3 @@ security:
     # Note: Only the *first* matching rule is applied
     access_control:
         - { path: ^/admin, roles: ROLE_SUPER_ADMIN }
-
-when@test:
-    security:
-        password_hashers:
-            # Password hashers are resource-intensive by design to ensure security.
-            # In tests, it's safe to reduce their cost to improve performance.
-            Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface:
-                algorithm: auto
-                cost: 4 # Lowest possible value for bcrypt
-                time_cost: 3 # Lowest possible value for argon
-                memory_cost: 10 # Lowest possible value for argon

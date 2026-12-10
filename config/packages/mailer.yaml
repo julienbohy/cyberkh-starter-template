@@ -1,6 +1,6 @@
-framework:
-    mailer:
-        dsn: '%env(MAILER_DSN)%'
-        # The sender of every email of the application.
-        headers:
-            From: '%env(MAILER_FROM)%'
+# yaml-language-server: $schema=../schema.json
+mailer:
+    dsn: '%env(MAILER_DSN)%'
+    # The sender of every email of the application.
+    headers:
+        From: '%env(MAILER_FROM)%'
