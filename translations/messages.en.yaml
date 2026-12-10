@@ -40,6 +40,7 @@ login:
     remember_me: Remember me
     submit: Log in
     no_account: No account yet?
+    re_authenticate: This page needs a recent login. Enter your password again.
 
 registration:
     title: Sign up

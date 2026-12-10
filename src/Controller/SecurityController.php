@@ -14,13 +14,16 @@ final class SecurityController extends AbstractController
     #[Route(path: '/login', name: 'app_login')]
     public function login(AuthenticationUtils $authenticationUtils): Response
     {
-        if ($this->getUser() !== null) {
+        // A signed-in user comes here only when a page asks for a recent login (IS_AUTHENTICATED_RECENTLY).
+        $reAuthenticating = $authenticationUtils->getReAuthenticationAttribute() !== null;
+        if ($this->getUser() !== null && ! $reAuthenticating) {
             return $this->redirectToRoute('app_home');
         }
 
         return $this->render('security/login.html.twig', [
             'last_username' => $authenticationUtils->getLastUsername(),
             'error' => $authenticationUtils->getLastAuthenticationError(),
+            're_authenticating' => $reAuthenticating,
         ]);
     }
 

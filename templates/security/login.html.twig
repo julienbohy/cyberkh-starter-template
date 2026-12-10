@@ -4,6 +4,11 @@
 
 {% block body %}
     <twig:AuthCard :title="'login.title'|trans" :description="'login.description'|trans">
+        {% if re_authenticating %}
+            <twig:Alert class="mb-6">
+                <twig:Alert:Description>{{ 'login.re_authenticate'|trans }}</twig:Alert:Description>
+            </twig:Alert>
+        {% endif %}
         {% if error %}
             <twig:Alert variant="destructive" class="mb-6">
                 <twig:Alert:Description>{{ error.messageKey|trans(error.messageData, 'security') }}</twig:Alert:Description>
