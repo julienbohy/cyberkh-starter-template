@@ -11,7 +11,7 @@ or with **Use this template** on GitHub.
 
 ## Stack
 
-- **PHP 8.5** and **Symfony 8.1**, served by **FrankenPHP** (Caddy, HTTPS), in Docker
+- **PHP 8.5** and **Symfony 8.2**, served by **FrankenPHP** (Caddy, HTTPS), in Docker
 - **Doctrine ORM** with migrations, on **PostgreSQL 18**
 - **Messenger** (Doctrine transport), **Mailer**, **Notifier**
 - **Users**: login, registration with email verification, password reset, a language and a theme,
@@ -171,6 +171,9 @@ manage the users, at `/admin/users`:
 - change their roles, disable their account (they are logged out at their next request), mark
   their email as verified, send them a new password link;
 - delete their account, or log in as them (`switch_user`), to see the application with their rights.
+
+The user admin asks a super admin who comes back with the remember-me cookie, or who logged in
+more than two hours ago, for their password again.
 
 A super admin cannot change their own roles, disable or delete their own account.
 
