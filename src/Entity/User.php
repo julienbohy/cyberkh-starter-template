@@ -285,11 +285,18 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, Equatab
         return $this->avatarFile;
     }
 
+    /**
+     * A new file changes `updatedAt`, the only mapped field that tells Doctrine to flush, and so
+     * VichUploader to store the file. The column keeps whole seconds and Doctrine compares the
+     * stored values: within the second of the former upload, the date moves on by one second.
+     */
     public function setAvatarFile(?File $avatarFile): static
     {
         $this->avatarFile = $avatarFile;
         if ($avatarFile !== null) {
-            $this->updatedAt = new \DateTimeImmutable();
+            $now = new \DateTimeImmutable();
+            $former = $this->updatedAt?->setTime((int) $this->updatedAt->format('H'), (int) $this->updatedAt->format('i'), (int) $this->updatedAt->format('s'));
+            $this->updatedAt = $former !== null && $now < $former->modify('+1 second') ? $former->modify('+1 second') : $now;
         }
 
         return $this;
