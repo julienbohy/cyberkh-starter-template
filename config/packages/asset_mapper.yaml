@@ -5,3 +5,5 @@ asset_mapper:
         - assets/
     metadata_dir: '%kernel.project_dir%/var/assets'
     minimum_release_age: 604800
+    # The browser checks each module of the importmap against its hash (Subresource Integrity).
+    importmap_integrity_algorithms: [sha384]
