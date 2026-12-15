@@ -9412,16 +9412,16 @@
         },
         {
             "name": "symfony/ux-autocomplete",
-            "version": "v3.8.0",
+            "version": "v3.9.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/ux-autocomplete.git",
-                "reference": "a509246bd7a3fe9e2e711f1c52823c61bd368de1"
+                "reference": "6fa21a75aa8eef1be93ff0b33124454510ae55d2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/ux-autocomplete/zipball/a509246bd7a3fe9e2e711f1c52823c61bd368de1",
-                "reference": "a509246bd7a3fe9e2e711f1c52823c61bd368de1",
+                "url": "https://api.github.com/repos/symfony/ux-autocomplete/zipball/6fa21a75aa8eef1be93ff0b33124454510ae55d2",
+                "reference": "6fa21a75aa8eef1be93ff0b33124454510ae55d2",
                 "shasum": ""
             },
             "require": {
@@ -9485,7 +9485,7 @@
                 "symfony-ux"
             ],
             "support": {
-                "source": "https://github.com/symfony/ux-autocomplete/tree/v3.8.0"
+                "source": "https://github.com/symfony/ux-autocomplete/tree/v3.9.0"
             },
             "funding": [
                 {
@@ -9505,8 +9505,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-22T06:49:09+00:00",
-            "published-time": "2026-11-22T06:51:48+00:00"
+            "time": "2026-12-11T10:40:37+00:00",
+            "published-time": "2026-12-11T10:41:07+00:00"
         },
         {
             "name": "symfony/ux-icons",
