@@ -5,7 +5,7 @@
 # https://frankenphp.dev/docs/docker/ and https://frankenphp.dev/docs/config/
 
 # Pinned to the digest of its multi-arch index (amd64, arm64...): a rebuild takes the same base.
-FROM dunglas/frankenphp:1.14.0-php8.5.13-trixie@sha256:b8e0919047838ea32771ef573d74df9a9128de1e908a999366e26c11bc6e7ba4 AS frankenphp_upstream
+FROM dunglas/frankenphp:1.14.1-php8.5.13-trixie@sha256:94e4b93b374810913d093166f516a04622bb93129808e6fa7ebbe1f20a2e6a7b AS frankenphp_upstream
 
 # What dev and prod share.
 FROM frankenphp_upstream AS frankenphp_base
