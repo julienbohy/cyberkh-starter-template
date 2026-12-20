@@ -14497,16 +14497,16 @@
         },
         {
             "name": "symfony/ux-toolkit",
-            "version": "v3.8.0",
+            "version": "v3.9.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/ux-toolkit.git",
-                "reference": "20ea8a832e386c5c31e5e2be2393277835f3d9a3"
+                "reference": "9ca6d901ff40656b6729462134cc4dadd4d6c3df"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/ux-toolkit/zipball/20ea8a832e386c5c31e5e2be2393277835f3d9a3",
-                "reference": "20ea8a832e386c5c31e5e2be2393277835f3d9a3",
+                "url": "https://api.github.com/repos/symfony/ux-toolkit/zipball/9ca6d901ff40656b6729462134cc4dadd4d6c3df",
+                "reference": "9ca6d901ff40656b6729462134cc4dadd4d6c3df",
                 "shasum": ""
             },
             "require": {
@@ -14589,7 +14589,7 @@
                 "ui"
             ],
             "support": {
-                "source": "https://github.com/symfony/ux-toolkit/tree/v3.8.0"
+                "source": "https://github.com/symfony/ux-toolkit/tree/v3.9.1"
             },
             "funding": [
                 {
@@ -14609,8 +14609,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-20T08:18:10+00:00",
-            "published-time": "2026-11-22T06:50:49+00:00"
+            "time": "2026-12-16T10:06:55+00:00",
+            "published-time": "2026-12-16T10:25:09+00:00"
         },
         {
             "name": "symfony/web-profiler-bundle",
