@@ -16,7 +16,7 @@ services:
     ports: !reset []
 
   cloudflared:
-    image: cloudflare/cloudflared:2026.10.0
+    image: cloudflare/cloudflared:2026.12.2
     restart: unless-stopped
     command: ["tunnel", "--no-autoupdate", "run"]
     environment:
